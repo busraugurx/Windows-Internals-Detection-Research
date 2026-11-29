@@ -63,6 +63,9 @@ The DLL is mapped into virtual memory, not copied onto the stack. A local variab
 | `!dh DemoDLL` | Inspect the loaded PE headers. |
 | `bu KERNELBASE!FreeLibrary` | Observe the unloading API. |
 
+<img width="1920" height="870" alt="image" src="https://github.com/user-attachments/assets/af22be24-ff95-49b3-b94d-d6c96aed385d" />
+
+
 ### Register and stack observation
 
 The first argument to `LoadLibraryW` was observed in RCX. After returning, RAX contained the module base `0x00007ffadb420000`.
@@ -117,6 +120,11 @@ Observed operations included `CreateFile`, `QueryBasicInformationFile`, `CloseFi
 
 The captured stack included user-mode loader functions and kernel mapping functions such as `NtMapViewOfSection`. This illustrates the user-mode/kernel-mode boundary: the loader requests privileged virtual-memory mapping services from the OS kernel. A Procmon stack is a snapshot of a specific operation, not a complete execution trace or proof that `DllMain` completed successfully.
 
+<img width="772" height="665" alt="image" src="https://github.com/user-attachments/assets/25762ede-e636-4b63-baa6-4f1bc9273dee" />
+
+<img width="774" height="664" alt="image" src="https://github.com/user-attachments/assets/58cc4df9-575f-4a68-8915-265a19ad253a" />
+
+
 ## 6. Sysmon baseline observation
 
 A normal load of the custom unsigned demonstration DLL produced Event ID 7 on November 28, 2026, at 09:29:08.140 UTC.
@@ -128,6 +136,9 @@ A normal load of the custom unsigned demonstration DLL produced Event ID 7 on No
 | Signed | `false` |
 | SignatureStatus | `Unavailable` |
 | ProcessId | `8384` |
+
+<img width="1852" height="976" alt="image" src="https://github.com/user-attachments/assets/04a13dca-392a-4e90-9332-09acfbd82239" />
+
 
 This illustrates that an unsigned library load alone is insufficient to establish malicious activity. It is a generic benign example, not a baseline for the Notepad++ updater.
 

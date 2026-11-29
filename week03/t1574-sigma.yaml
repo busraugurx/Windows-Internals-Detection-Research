@@ -1,0 +1,26 @@
+title: Unsigned DLL Loaded Outside Standard Installation Paths
+id: 8f2a1e3c-7b4d-4a9e-9c1f-5d6e8a2b3c4d
+status: experimental
+description: Detects unsigned DLL loads outside standard Windows installation directories.
+author: Busra Ugur
+date: 2026-11-29
+tags:
+    - attack.t1574.001
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        Signed: 'false'
+        ImageLoaded|endswith: '.dll'
+    filter_standard_paths:
+        ImageLoaded|startswith:
+            - 'C:\Windows\'
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
+    condition: selection and not filter_standard_paths
+falsepositives:
+    - Legitimate unsigned third-party libraries
+    - Portable applications
+    - Software development environments
+level: medium

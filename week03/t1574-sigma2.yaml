@@ -1,0 +1,28 @@
+title: Unsigned DLL Load With Selected Library Names
+id: 3c9d2b1a-6e5f-4a8c-b7d3-2f1e9a4c6b5d
+status: experimental
+description: Detects unsigned image loads matching selected DLL names.
+author: Busra Ugur
+date: 2026-11-29
+tags:
+    - attack.t1574.001
+logsource:
+    category: image_load
+    product: windows
+detection:
+    selection:
+        Signed: 'false'
+        ImageLoaded|endswith:
+            - '\version.dll'
+            - '\dbghelp.dll'
+            - '\msimg32.dll'
+            - '\winmm.dll'
+            - '\libcurl.dll'
+            - '\cryptbase.dll'
+            - '\wininet.dll'
+            - '\dwmapi.dll'
+    condition: selection
+falsepositives:
+    - Legitimate unsigned third-party libraries
+    - Custom software builds
+level: medium
